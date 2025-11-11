@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>智能OCR识别系统</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 页眉 -->
+        <h1>智能OCR识别系统</h1>
+
+        <!-- 文件类型切换 -->
+        <div class="file-type-switch">
+            <label>
+                <input type="radio" name="fileType" value="image" checked> 图像模式
+            </label>
+            <label>
+                <input type="radio" name="fileType" value="pdf"> PDF模式
+            </label>
+        </div>
+
+        <!-- 文件上传与预览区域 -->
+        <div class="file-uploader" id="fileUploader">
+            <span id="uploaderText">拖拽文件到此或点击上传</span>
+            <button class="upload-btn" id="uploadBtn">选择文件</button>
+            <input type="file" id="fileInput" accept="image/*">
+            <div class="preview-area" id="previewArea"></div>
+        </div>
+
+        <!-- 识别触发按钮 -->
+        <div class="main-action">
+            <button class="main-action-btn" id="processBtn" disabled>开始处理</button>
+        </div>
+
+        <!-- 结果列表与批量操作 -->
+        <div class="result-table-area">
+            <div class="batch-toolbar">
+                <button class="batch-btn" id="batchSaveImgBtn" disabled>批量保存图片</button>
+                <button class="batch-btn" id="batchDownloadBtn" disabled>批量下载结果</button>
+                <button class="batch-btn" id="batchDeleteBtn" disabled>批量删除</button>
+            </div>
+            <table id="resultTable">
+                <thead>
+                    <tr>
+                        <th class="checkbox-col"><input type="checkbox" id="selectAll"></th>
+                        <th>文档名称</th>
+                        <th>创建时间</th>
+                        <th>页数</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 动态填充 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 识别结果模态框 -->
+    <div id="modalBg" style="display:none;">
+        <div id="modalContent">
+            <!-- JS will populate this -->
+        </div>
+    </div>
+    <script src="/static/main.js"></script>
+</body>
+
+</html>

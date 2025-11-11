@@ -1,0 +1,283 @@
+:root {
+    --primary: #1976d2;
+    --primary-dark: #1565c0;
+    --primary-light: #42a5f5;
+    --danger: #e53935;
+    --success: #43a047;
+    --gray: #f5f5f5;
+}
+body {
+    background: var(--gray);
+    font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(25, 118, 210, 0.08);
+    padding: 32px 40px;
+}
+h1 {
+    color: var(--primary-dark);
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.file-type-switch {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.file-type-switch label {
+    margin: 0 12px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    cursor: pointer;
+}
+.file-uploader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px dashed var(--primary-light);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 24px;
+    background: var(--gray);
+    transition: border-color 0.3s;
+}
+.file-uploader.dragover {
+    border-color: var(--primary-dark);
+    background: #e3f2fd;
+}
+.file-uploader input[type="file"] {
+    display: none;
+}
+.upload-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.2s;
+}
+.upload-btn:hover {
+    background: var(--primary-dark);
+}
+.preview-area {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 120px);
+    justify-content: center;
+    gap: 12px;
+}
+.preview-thumb {
+    width: 120px;
+    height: 120px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fafafa;
+    position: relative;
+}
+.preview-thumb:focus, .preview-thumb:hover {
+    outline: 2px solid var(--primary-light);
+    border-color: var(--primary-light);
+}
+.preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.preview-thumb-pdf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+.preview-thumb-pdf-label {
+    font-weight: 600;
+    font-size: 20px;
+    color: #b32d00;
+}
+.preview-thumb-pdf-name {
+    font-size: 12px;
+    color: #666;
+    padding: 0 4px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    margin-top: 4px;
+}
+.main-action {
+    text-align: center;
+    margin: 32px 0 16px 0;
+}
+.main-action-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 36px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+    transition: background 0.2s;
+}
+.main-action-btn:disabled {
+    background: #90caf9;
+    cursor: not-allowed;
+}
+.result-table-area {
+    margin-top: 32px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e3e3e3;
+}
+th {
+    background: var(--primary-light);
+    color: #fff;
+    font-weight: bold;
+}
+tr:last-child td {
+    border-bottom: none;
+}
+.actions-btn {
+    margin: 0 4px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.view-btn { background: var(--primary-light); color: #fff; }
+.save-img-btn { background: var(--success); color: #fff; }
+.download-btn { background: var(--primary); color: #fff; }
+.delete-btn { background: var(--danger); color: #fff; }
+.actions-btn:disabled { background: #eee; color: #aaa; cursor: not-allowed; }
+.checkbox-col { width: 36px; }
+.batch-toolbar {
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+}
+.batch-btn {
+    background: var(--primary-dark);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.batch-btn:disabled { background: #eee; color: #aaa; cursor: not-allowed; }
+#modalBg {
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: rgba(25, 118, 210, 0.12);
+    z-index: 1000;
+    display: none; /* JS will change this to flex */
+    align-items: center;
+    justify-content: center;
+}
+.modal {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(25, 118, 210, 0.18);
+    width: min(1200px, 90vw);
+    max-height: 90vh;
+    overflow: auto;
+    position: relative;
+    box-sizing: border-box;
+}
+.close-modal-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    line-height: 32px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 1100;
+    box-shadow: 0 2px 8px rgba(229,57,53,0.15);
+}
+.modal-preview-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal-preview-img img {
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+}
+.modal-preview-pdf {
+    width: 100%;
+    height: 80vh;
+    border: 0;
+}
+.modal-imgs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 60vh;
+    overflow: auto;
+    margin-bottom: 12px;
+}
+.modal-imgs img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+.modal-text {
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #f8f9fa;
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    padding: 16px;
+    max-height: 40vh;
+    overflow-y: auto;
+}
+@media (max-width: 900px) {
+    .container { padding: 16px 4vw; }
+    .modal { width: 95vw; }
+}

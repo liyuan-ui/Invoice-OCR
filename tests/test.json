@@ -1,0 +1,56 @@
+{
+    "invoice_code": "031002200511",
+    "invoice_number": "04255111",
+    "issue_date": "2023年06月02日",
+    "verify_code": "11901775234896669709",
+    "machine_number": "499099820425",
+    "buyer": {
+        "name": "苏州迈思德超净科技有限公司",
+        "tax_id": "91320506696797010P",
+        "address_phone": null,
+        "bank_account": null
+    },
+    "seller": {
+        "name": "上海友树贸易有限公司",
+        "tax_id": "91310101MA1FP2HYOF",
+        "address_phone": "普善路795号1号楼3楼021-56093762",
+        "bank_account": "上海银行股份有限公司广中路支行03002892854"
+    },
+    "line_items": [
+        {
+            "name": "111",
+            "model": null,
+            "unit": null,
+            "quantity": "1",
+            "unit_price": "49.94",
+            "amount": "49.94",
+            "tax_rate": "13%",
+            "tax_amount": "6.49"
+        },
+        {
+            "name": "222",
+            "model": null,
+            "unit": null,
+            "quantity": "2",
+            "unit_price": "39.82",
+            "amount": "39.82",
+            "tax_rate": "14%",
+            "tax_amount": "6.66"
+        },
+        {
+            "name": "333",
+            "model": null,
+            "unit": null,
+            "quantity": "3",
+            "unit_price": "69.99",
+            "amount": "69.99",
+            "tax_rate": "15%",
+            "tax_amount": "69.99"
+        }
+    ],
+    "total_amount_in_words": "伍拾陆元肆角叁分",
+    "total_amount_in_figures": "56.43",
+    "payee": "黄析宇",
+    "reviewer": null,
+    "drawer": null
+}
